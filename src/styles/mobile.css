@@ -1,0 +1,289 @@
+/* ==================== MOBILE RESPONSIVE ==================== */
+
+/* Tablets and below (768px) */
+@media (max-width: 768px) {
+
+    /* Typography */
+    :root {
+        --font-size-xs: 0.7rem;
+        --font-size-sm: 0.8rem;
+        --font-size-base: 0.9rem;
+        --font-size-lg: 1.1rem;
+        --font-size-xl: 1.3rem;
+        --font-size-2xl: 1.6rem;
+        --font-size-3xl: 2rem;
+    }
+
+    /* Spacing */
+    .container {
+        padding: var(--spacing-md);
+    }
+
+    /* Header */
+    .app-header {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .app-title {
+        font-size: var(--font-size-lg);
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+    }
+
+    .stat-card {
+        padding: var(--spacing-md);
+    }
+
+    .stat-value {
+        font-size: var(--font-size-xl);
+    }
+
+    /* Customer List */
+    .customer-item {
+        padding: var(--spacing-md);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--spacing-sm);
+    }
+
+    .customer-balance {
+        align-self: flex-end;
+        font-size: var(--font-size-lg);
+    }
+
+    /* Forms */
+    .form-group {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+        font-size: var(--font-size-base);
+        padding: var(--spacing-sm);
+    }
+
+    /* Buttons */
+    .btn {
+        padding: var(--spacing-sm) var(--spacing-md);
+        font-size: var(--font-size-sm);
+    }
+
+    .btn-lg {
+        padding: var(--spacing-md) var(--spacing-lg);
+    }
+
+    /* Modal */
+    .modal {
+        width: 95%;
+        padding: var(--spacing-lg);
+        max-height: 85vh;
+    }
+
+    .modal-title {
+        font-size: var(--font-size-lg);
+    }
+
+    /* FAB */
+    .fab {
+        width: 56px;
+        height: 56px;
+        font-size: 24px;
+    }
+
+    .fab-group {
+        bottom: var(--spacing-lg);
+        right: var(--spacing-md);
+    }
+
+    /* Entry List */
+    .entry-item {
+        padding: var(--spacing-md);
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .entry-amounts {
+        width: 100%;
+        margin-top: var(--spacing-xs);
+    }
+
+    .entry-amount {
+        font-size: var(--font-size-lg);
+    }
+
+    /* Balance Card */
+    .balance-card {
+        padding: var(--spacing-lg);
+    }
+
+    .balance-amount {
+        font-size: var(--font-size-2xl);
+    }
+
+    /* Search */
+    .search-container {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .search-input {
+        font-size: var(--font-size-base);
+    }
+}
+
+/* Mobile phones (480px and below) */
+@media (max-width: 480px) {
+
+    /* Even smaller typography */
+    :root {
+        --font-size-xs: 0.65rem;
+        --font-size-sm: 0.75rem;
+        --font-size-base: 0.85rem;
+        --font-size-lg: 1rem;
+        --font-size-xl: 1.2rem;
+        --font-size-2xl: 1.5rem;
+        --font-size-3xl: 1.8rem;
+    }
+
+    /* Tighter spacing */
+    .container {
+        padding: var(--spacing-sm);
+    }
+
+    /* Header */
+    .app-header {
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .app-title {
+        font-size: var(--font-size-base);
+    }
+
+    /* Stats */
+    .stat-card {
+        padding: var(--spacing-sm);
+    }
+
+    .stat-label {
+        font-size: var(--font-size-xs);
+    }
+
+    .stat-value {
+        font-size: var(--font-size-lg);
+    }
+
+    /* Customer cards */
+    .customer-item {
+        padding: var(--spacing-sm);
+    }
+
+    .customer-item h3 {
+        font-size: var(--font-size-base);
+    }
+
+    .customer-phone {
+        font-size: var(--font-size-xs);
+    }
+
+    .customer-balance {
+        font-size: var(--font-size-base);
+    }
+
+    /* Modal */
+    .modal {
+        width: 98%;
+        padding: var(--spacing-md);
+    }
+
+    /* FAB */
+    .fab {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .fab-group {
+        bottom: var(--spacing-md);
+        right: var(--spacing-sm);
+    }
+
+    /* Balance */
+    .balance-amount {
+        font-size: var(--font-size-xl);
+    }
+
+    /* Entry items */
+    .entry-item {
+        padding: var(--spacing-sm);
+    }
+
+    .entry-description {
+        font-size: var(--font-size-xs);
+    }
+
+    .entry-amount {
+        font-size: var(--font-size-base);
+    }
+
+    /* Buttons */
+    .btn {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: var(--font-size-xs);
+    }
+}
+
+/* Landscape mobile */
+@media (max-width: 768px) and (orientation: landscape) {
+    .modal {
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+
+    /* Larger tap targets for touch */
+    .btn {
+        min-height: 44px;
+        padding: var(--spacing-sm) var(--spacing-lg);
+    }
+
+    .customer-item {
+        min-height: 60px;
+    }
+
+    .entry-item {
+        min-height: 60px;
+    }
+
+    .form-input,
+    .form-select {
+        min-height: 44px;
+    }
+
+    /* Remove hover effects on touch devices */
+    .customer-item:hover,
+    .entry-item:hover,
+    .btn:hover {
+        transform: none;
+    }
+
+    /* Add active states instead */
+    .customer-item:active,
+    .entry-item:active {
+        opacity: 0.7;
+    }
+
+    .btn:active {
+        transform: scale(0.98);
+    }
+}

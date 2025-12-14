@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Khata - Khata Management</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/src/styles/design-system.css">
+    <link rel="stylesheet" href="/src/styles/components.css">
+
+    <style>
+        .app-header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            padding: var(--spacing-lg) 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .app-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-btn {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            padding: var(--spacing-sm) var(--spacing-md);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            font-size: var(--font-size-base);
+            transition: all var(--transition-base);
+        }
+
+        .back-btn:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .customer-header {
+            background-color: var(--color-bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin: var(--spacing-xl) 0;
+        }
+
+        .customer-name {
+            font-size: var(--font-size-2xl);
+            font-weight: var(--font-weight-bold);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .customer-details {
+            display: flex;
+            gap: var(--spacing-lg);
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .balance-card {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+            color: white;
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            text-align: center;
+        }
+
+        .balance-label {
+            font-size: var(--font-size-sm);
+            opacity: 0.9;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .balance-amount {
+            font-size: var(--font-size-3xl);
+            font-weight: var(--font-weight-bold);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: var(--spacing-md);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .entry-list {
+            margin-top: var(--spacing-lg);
+        }
+
+        .entry-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: var(--spacing-md);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .entry-item:last-child {
+            border-bottom: none;
+        }
+
+        .entry-info {
+            flex: 1;
+        }
+
+        .entry-type {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-sm);
+            border-radius: var(--radius-sm);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .entry-type.credit {
+            background-color: var(--color-credit-bg);
+            color: var(--color-credit);
+        }
+
+        .entry-type.debit {
+            background-color: var(--color-debit-bg);
+            color: var(--color-debit);
+        }
+
+        .entry-description {
+            color: var(--color-text-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .entry-date {
+            color: var(--color-text-secondary);
+            font-size: var(--font-size-sm);
+        }
+
+        .entry-amounts {
+            text-align: right;
+        }
+
+        .entry-amount {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .entry-amount.credit {
+            color: var(--color-credit);
+        }
+
+        .entry-amount.debit {
+            color: var(--color-debit);
+        }
+
+        .running-balance {
+            font-size: var(--font-size-sm);
+            color: var(--color-text-secondary);
+        }
+
+        .fab-group {
+            position: fixed;
+            bottom: var(--spacing-xl);
+            right: var(--spacing-xl);
+            display: flex;
+            flex-direction: column;
+            gap: var(--spacing-md);
+        }
+
+        .fab {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            color: white;
+            font-size: var(--font-size-xl);
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .fab:hover {
+            transform: scale(1.1);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .fab-credit {
+            background: linear-gradient(135deg, var(--color-success) 0%, #059669 100%);
+        }
+
+        .fab-debit {
+            background: linear-gradient(135deg, var(--color-danger) 0%, #DC2626 100%);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="container">
+            <button class="back-btn" onclick="goBack()">
+                ← Back
+            </button>
+            <div class="app-actions">
+                <button class="btn btn-sm" onclick="handleExport()"
+                    style="background-color: rgba(255,255,255,0.2); color: white;">
+                    Export
+                </button>
+                <button class="btn btn-sm" onclick="handlePrint()"
+                    style="background-color: rgba(255,255,255,0.2); color: white;">
+                    Print
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Customer Header -->
+        <div class="customer-header" id="customerHeader">
+            <!-- Customer info will be loaded here -->
+        </div>
+
+        <!-- Balance Card -->
+        <div class="balance-card">
+            <div class="balance-label">Current Balance</div>
+            <div class="balance-amount" id="currentBalance">PKR 0.00</div>
+        </div>
+
+        <!-- Entries -->
+        <div class="card">
+            <div class="card-header">
+                <h2 class="card-title">Ledger Entries</h2>
+            </div>
+            <div class="entry-list" id="entryList">
+                <!-- Entries will be loaded here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- FAB Group -->
+    <div class="fab-group">
+        <button class="fab fab-credit" onclick="openAddEntryModal('credit')" title="Add Credit">
+            +
+        </button>
+        <button class="fab fab-debit" onclick="openAddEntryModal('debit')" title="Add Debit">
+            −
+        </button>
+    </div>
+
+    <!-- Add Entry Modal -->
+    <div id="addEntryModal" class="modal-overlay hidden" onclick="closeAddEntryModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">Add Entry</h3>
+                <button class="modal-close" onclick="closeAddEntryModal()">&times;</button>
+            </div>
+            <form id="addEntryForm" onsubmit="handleAddEntry(event)">
+                <input type="hidden" name="type" id="entryType">
+
+                <div class="form-group">
+                    <label class="form-label">Amount *</label>
+                    <input type="number" class="form-input" name="amount" required min="0" step="0.01"
+                        placeholder="Enter amount">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-textarea" name="description"
+                        placeholder="Enter description (optional)"></textarea>
+                </div>
+
+                <div class="flex gap-md">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;" id="submitEntryBtn">Add
+                        Entry</button>
+                    <button type="button" class="btn btn-outline" onclick="closeAddEntryModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Export Modal -->
+    <div id="exportModal" class="modal-overlay hidden" onclick="closeExportModal()">
+        <div class="modal" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3 class="modal-title">Export Khata</h3>
+                <button class="modal-close" onclick="closeExportModal()">&times;</button>
+            </div>
+            <div>
+                <button class="btn btn-primary btn-lg" onclick="exportPDF()"
+                    style="width: 100%; margin-bottom: var(--spacing-md);">
+                    📄 Export as PDF
+                </button>
+                <button class="btn btn-primary btn-lg" onclick="exportExcel()"
+                    style="width: 100%; margin-bottom: var(--spacing-md);">
+                    📊 Export as Excel
+                </button>
+                <button class="btn btn-primary btn-lg" onclick="exportCSV()" style="width: 100%;">
+                    📋 Export as CSV
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Scripts -->
+    <script type="module" src="/src/customer.js"></script>
+</body>
+
+</html>

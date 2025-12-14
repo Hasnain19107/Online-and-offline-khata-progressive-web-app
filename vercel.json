@@ -1,0 +1,16 @@
+{
+    "routes": [
+        {
+            "src": "/login",
+            "dest": "/login.html"
+        },
+        {
+            "src": "/customer",
+            "dest": "/customer.html"
+        },
+        {
+            "src": "/(.*)",
+            "dest": "/$1"
+        }
+    ]
+}
